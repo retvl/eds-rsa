@@ -1,15 +1,28 @@
 @echo off
-echo Компиляция проекта...
-javac -d bin src/*.java
+chcp 65001 > nul
+echo ========================================
+echo   ЭЦП для файлов (RSA + SHA256)
+echo ========================================
+echo.
+
+if not exist bin mkdir bin
+
+echo 1. Очистка старых файлов...
+del /q bin\*.class 2>nul
+
+echo.
+echo 2. Компиляция проекта...
+javac -d bin -encoding UTF-8 src\*.java
 
 if %errorlevel% neq 0 (
-    echo Ошибка компиляции!
+    echo.
+    echo ОШИБКА КОМПИЛЯЦИИ!
     pause
-    exit /b %errorlevel%
+    exit /b 1
 )
 
 echo.
-echo Запуск приложения...
-java -cp bin MainApplication
+echo 3. Запуск приложения...
+java -cp bin Main
 
 pause
